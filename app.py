@@ -80,7 +80,8 @@ def card(row, color, pct=None, pick=False):
     price = ""
     if "sale_price" in row.index and pd.notna(row["sale_price"]):
         try:
-            price = f'<div class="tag">₹{float(row["sale_price"]):g}</div>'
+            amount = f'{float(row["sale_price"]):,.2f}'
+            price = f'<div class="tag">₹{amount.removesuffix(".00")}</div>'
         except (TypeError, ValueError):
             price = ""
     url = "https://www.bigbasket.com/ps/?q=" + quote_plus(str(row["product"]))
