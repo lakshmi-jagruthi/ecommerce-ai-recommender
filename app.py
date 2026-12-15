@@ -101,7 +101,7 @@ matches = pool[pool["product"].str.contains(query, case=False, na=False, regex=F
 
 if matches.empty:
     st.markdown(
-        '<div class="empty">No products match that search. Try a shorter word, or switch to All aisles.</div>',
+        '<div class="empty">No products match that search. Try a shorter word, or switch to All categories.</div>',
         unsafe_allow_html=True,
     )
 else:
