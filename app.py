@@ -27,16 +27,24 @@ def load_data():
 
 df, matrix = load_data()
 
+categories = ["All"] + sorted(df["category"].unique())
+category = st.selectbox("Category", categories)
 query = st.text_input("Search for a product", "milk")
-matches = df[df["product"].str.contains(query, case=False, na=False)].head(50)
+
+pool = df if category == "All" else df[df["category"] == category]
+matches = pool[pool["product"].str.contains(query, case=False, na=False)].head(50)
 
 if matches.empty:
-    st.warning("No products found. Try another word.")
+    st.warning("No products found. Try another word or category.")
 else:
     choice = st.selectbox("Pick a product", matches["product"])
     idx = matches[matches["product"] == choice].index[0]
+
     scores = linear_kernel(matrix[idx], matrix).ravel()
-    top = scores.argsort()[::-1][1:6]
+    same_category = (df["category"] == df.loc[idx, "category"]).values
+    scores = scores * same_category
+    scores[idx] = -1
+    top = scores.argsort()[::-1][:5]
 
     st.subheader("You may also like")
     for i in top:
