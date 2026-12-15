@@ -1,4 +1,5 @@
 import html
+from urllib.parse import quote_plus
 
 import pandas as pd
 import streamlit as st
@@ -39,6 +40,8 @@ html, body, [class*="css"], .stApp { font-family: 'DM Sans', sans-serif; }
 .pick .brand { color: #BFE5D6; }
 .pick .cat { background: #FFC93C; color: #3B2A00; }
 .pick .tag { background: #FFC93C; }
+.go { display: inline-block; margin-top: 8px; font-weight: 700; font-size: 0.88rem; color: var(--c); text-decoration: underline; text-underline-offset: 3px; }
+.pick .go { color: #FFC93C; }
 .empty { background: #fff; border: 2px dashed #9CC9B8; border-radius: 16px; padding: 16px; color: #3C5F55; }
 </style>
 <div class="hero">
@@ -79,19 +82,21 @@ def card(row, color, pct=None, pick=False):
             price = f'<div class="tag">₹{float(row["sale_price"]):g}</div>'
         except (TypeError, ValueError):
             price = ""
+    url = "https://www.bigbasket.com/ps/?q=" + quote_plus(str(row["product"]))
+    link = f'<a class="go" href="{url}" target="_blank" rel="noopener noreferrer">View on BigBasket</a>'
     return (
         f'<div class="{cls}" style="--c:{color}">{ring}<div class="body">'
         f'<span class="cat">{html.escape(str(row["category"]))}</span>'
-        f'<div class="name">{html.escape(str(row["product"]))}</div>{brand}</div>{price}</div>'
+        f'<div class="name">{html.escape(str(row["product"]))}</div>{brand}{link}</div>{price}</div>'
     )
 
 
 df, matrix, colors = load_data()
 
-category = st.selectbox("Aisle", ["All aisles"] + sorted(df["category"].unique()))
+category = st.selectbox("Category", ["All categories"] + sorted(df["category"].unique()))
 query = st.text_input("Search a product", "milk", placeholder="Try milk, rice, shampoo")
 
-pool = df if category == "All aisles" else df[df["category"] == category]
+pool = df if category == "All categories" else df[df["category"] == category]
 matches = pool[pool["product"].str.contains(query, case=False, na=False, regex=False)].head(50)
 
 if matches.empty:
