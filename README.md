@@ -14,7 +14,7 @@ Python · pandas · scikit-learn · Streamlit
 BigBasket Entire Product List (Kaggle)
 
 ## Roadmap
-- [ ] Category-aware filtering
+- [x] Category-aware filtering
 - [ ] Customer review sentiment analysis
 - [ ] AI shopping chatbot
 - [ ] Sales demand forecasting
