@@ -40,8 +40,9 @@ html, body, [class*="css"], .stApp { font-family: 'DM Sans', sans-serif; }
 .pick .brand { color: #BFE5D6; }
 .pick .cat { background: #FFC93C; color: #3B2A00; }
 .pick .tag { background: #FFC93C; }
-.go { display: inline-block; margin-top: 8px; font-weight: 700; font-size: 0.88rem; color: var(--c); text-decoration: underline; text-underline-offset: 3px; }
-.pick .go { color: #FFC93C; }
+.go { display: inline-block; margin-top: 8px; font-weight: 700; font-size: 0.88rem; text-decoration: underline; text-underline-offset: 3px; }
+.card a.go, .card a.go:visited { color: var(--c) !important; }
+.card.pick a.go, .card.pick a.go:visited { color: #FFC93C !important; }
 .empty { background: #fff; border: 2px dashed #9CC9B8; border-radius: 16px; padding: 16px; color: #3C5F55; }
 </style>
 <div class="hero">
